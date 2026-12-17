@@ -2,9 +2,9 @@
 
 # StudioMeyer
 
-**AI tools that work. Built in TypeScript. Open source.**
+**Open-source MCP servers, agent frameworks and security tooling for AI applications. TypeScript and Rust.**
 
-We build MCP servers, agent frameworks, and security tooling for AI applications.
+We develop MCP servers, agent frameworks, and security tooling for AI applications.
 
 [Website](https://studiomeyer.io) · [Twitter](https://x.com/matthias_meyer_)
 
@@ -37,22 +37,22 @@ We love building things and sharing them. We do not love social media tactics, g
 
 If something here helps you, sharing, testing, and feedback help us. If it could be better, an issue is more useful. If you build something with it, tell us at hello@studiomeyer.io. That genuinely makes our day.
 
-From a small studio in Palma de Mallorca.
+From a small studio on Mallorca.
 
 ## Ecosystem
 
-This org is the open-source half of StudioMeyer, a small AI and design studio in Palma de Mallorca. Six connected sites, same founder, same stack:
+This org is the open-source half of StudioMeyer, the studio for AI systems and websites on Mallorca. Six connected sites, same founder, same stack:
 
-- **[studiomeyer.io](https://studiomeyer.io)** — the studio. Websites, AI systems and automation for smaller companies. Personal guidance, long-term support.
-- **[studiomeyer.academy](https://studiomeyer.academy)** — a free "Memory-First AI Operator" school. Six levels from beginner to building your own MCP server, DE/EN/ES, Discord. Ships as the `mcp-academy` npm package.
-- **[aifinca.es](https://aifinca.es)** — hands-on AI-operator workshops on a finca on Mallorca. Four formats, solo to full team. You leave with a running system, not a PDF of notes.
-- **[matthiasmeyer.tech](https://matthiasmeyer.tech)** — the hub for everything in this org: each repo with architecture notes, trade-offs, and when to use it.
-- **[meetmyagent.io](https://meetmyagent.io)** — a free, AI-native visibility platform and marketplace. List a service, product or property for free; an agent fills in the details, and it becomes visible to people and to AI.
-- **[aklow-labs.com](https://aklow-labs.com)** — our research lab. Polis: nine AI citizens (Claude Opus, Sonnet, Haiku) live sixty years in a simulated Mallorca town, open and live.
+- **[studiomeyer.io](https://studiomeyer.io)**, the studio. AI systems and websites for companies: AI agents with a Knowledge Graph and document RAG, MCP connectors, agentic websites.
+- **[studiomeyer.academy](https://studiomeyer.academy)**, a free "Memory-First AI Operator" school. Six levels from beginner to building your own MCP server, DE/EN/ES, Discord. Ships as the `mcp-academy` npm package.
+- **[aifinca.es](https://aifinca.es)**, hands-on AI-operator workshops on a finca on Mallorca. Four formats, solo to full team. You leave with a running system, not a PDF of notes.
+- **[matthiasmeyer.tech](https://matthiasmeyer.tech)**, the hub for everything in this org: each repo with architecture notes, trade-offs, and when to use it.
+- **[meetmyagent.io](https://meetmyagent.io)**, a free, AI-native visibility platform and marketplace. List a service, product or property for free; an agent fills in the details, and it becomes visible to people and to AI.
+- **[aklow-labs.com](https://aklow-labs.com)**, our research lab. Polis: nine AI citizens (Claude Opus, Sonnet, Haiku) live sixty years in a simulated Mallorca town, open and live.
 
 ## MCP Server Products
 
-### 🧠 [StudioMeyer Memory](https://github.com/studiomeyer-io/studiomeyer-memory) — Persistent AI Memory
+### 🧠 [StudioMeyer Memory](https://github.com/studiomeyer-io/studiomeyer-memory): Persistent AI Memory
 
 56 MCP tools (incl. interactive 3D knowledge graph visualization). Knowledge Graph, semantic search, session tracking, multi-agent support, contradiction detection. Import from ChatGPT, Claude, Gemini, Copilot, Perplexity.
 
@@ -64,43 +64,43 @@ https://memory.studiomeyer.io/mcp
 
 ---
 
-### 📇 [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm) — Headless AI CRM
+### 📇 [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm): Headless AI CRM
 
-33 MCP tools. Companies, contacts, deals, pipeline, leads, follow-ups, health scores, Stripe sync, CSV import/export. No dashboard needed.
+37 MCP tools. Companies, contacts, deals, pipeline, leads, follow-ups, health scores, Stripe sync, CSV import/export. No dashboard needed.
 
 ```
 https://crm.studiomeyer.io/mcp
 ```
 
-`33 tools` · `3-phase search` · `Free tier` · `Zero-Knowledge Credentials`
+`37 tools` · `3-phase search` · `Free tier` · `Zero-Knowledge Credentials`
 
 ---
 
-### 🔍 [StudioMeyer GEO](https://github.com/studiomeyer-io/studiomeyer-geo) — AI Visibility Monitoring
+### 🔍 [StudioMeyer GEO](https://github.com/studiomeyer-io/studiomeyer-geo): AI Visibility Monitoring
 
-25 MCP tools. Check how 8 LLM platforms (ChatGPT, Gemini, Perplexity, Claude, Grok, DeepSeek, Meta AI, Copilot) see your brand. 20 tools work without API keys.
+30 MCP tools. Check how 8 LLM platforms (ChatGPT, Gemini, Perplexity, Claude, Grok, DeepSeek, Meta AI, Copilot) see your brand. Most tools work without API keys.
 
 ```
 https://geo.studiomeyer.io/mcp
 ```
 
-`25 tools` · `8 LLM platforms` · `Free tier` · `KDD 2024 paper-based`
+`30 tools` · `8 LLM platforms` · `Free tier` · `KDD 2024 paper-based`
 
 ---
 
-### 👥 [MCP Crew](https://github.com/studiomeyer-io/mcp-crew) — Agent Personas
+### 👥 [StudioMeyer Crew](https://github.com/studiomeyer-io/studiomeyer-crew): Agent Personas
 
-10 MCP tools. 8 expert personas (CEO, CFO, CMO, CTO, PM, Analyst, Support, Creative Director) with domain frameworks, decision models, and memory integration. Zero extra API cost.
+16 MCP tools. 13 expert personas (8 free: CEO, CFO, CMO, CTO, PM, Analyst, Support, Creative Director, plus 5 Pro specialists) with domain frameworks, decision models, and memory integration. Zero extra API cost.
 
 ```
 https://crew.studiomeyer.io/mcp
 ```
 
-`10 tools` · `8 personas` · `3 workflows` · `Free`
+`16 tools` · `13 personas` · `3 workflows` · `Free`
 
 ---
 
-### 🏪 [StudioMeyer Marketplace](https://github.com/studiomeyer-io/studiomeyer-marketplace) — Claude Code Plugin Suite
+### 🏪 [StudioMeyer Marketplace](https://github.com/studiomeyer-io/studiomeyer-marketplace): Claude Code Plugin Suite
 
 All 4 MCP products as Claude Code plugins. One command, 119 tools, slash commands, skills, subagents.
 
@@ -112,7 +112,7 @@ All 4 MCP products as Claude Code plugins. One command, 119 tools, slash command
 
 ## Open Source Tools
 
-### 🛡️ [AI Shield](https://github.com/studiomeyer-io/ai-shield) — LLM Security Middleware
+### 🛡️ [AI Shield](https://github.com/studiomeyer-io/ai-shield): LLM Security Middleware
 
 Prompt injection detection, PII masking, cost tracking, and tool policies. Zero dependencies. Works with OpenAI, Anthropic, Gemini.
 
@@ -124,7 +124,7 @@ npm install ai-shield-core
 
 ---
 
-### 🧬 [Darwin Agents](https://github.com/studiomeyer-io/darwin-agents) — Self-Evolving AI Prompts
+### 🧬 [Darwin Agents](https://github.com/studiomeyer-io/darwin-agents): Self-Evolving AI Prompts
 
 AI agents that improve themselves through automated A/B testing with safety gates. Multi-model critics, micro-mutations, failure rollback.
 
@@ -136,9 +136,9 @@ npm install darwin-agents
 
 ---
 
-### 🤖 [Agent Fleet](https://github.com/studiomeyer-io/agent-fleet) — Multi-Agent Orchestration
+### 🤖 [Agent Fleet](https://github.com/studiomeyer-io/agent-fleet): Multi-Agent Orchestration
 
-Run specialized AI agents in parallel — research, critique, analyze, fix, and discuss. Built on Claude Code CLI with MCP tool access.
+Run specialized AI agents in parallel: research, critique, analyze, fix, and discuss. Built on Claude Code CLI with MCP tool access.
 
 ```bash
 npx tsx agents/research-agent.ts "your topic"
@@ -148,7 +148,7 @@ npx tsx agents/research-agent.ts "your topic"
 
 ---
 
-### 🎬 [MCP Video](https://github.com/studiomeyer-io/mcp-video) — Video Production via MCP
+### 🎬 [MCP Video](https://github.com/studiomeyer-io/mcp-video): Video Production via MCP
 
 Cinema-grade video production from any AI assistant. Recording, editing, effects, captions, TTS, and smart screenshots. Built on FFmpeg + Playwright.
 
@@ -156,7 +156,7 @@ Cinema-grade video production from any AI assistant. Recording, editing, effects
 
 ---
 
-### 🌀 [Temporal Memory Workflows](https://github.com/studiomeyer-io/temporal-memory-workflows) — Durable AI Workflow Templates
+### 🌀 [Temporal Memory Workflows](https://github.com/studiomeyer-io/temporal-memory-workflows): Durable AI Workflow Templates
 
 Five Temporal workflow templates with StudioMeyer Memory integration. Memory-aware agent, operator approval, saga rollback, recurring synthesis, multi-agent coordination. Built so AI agents and long-running pipelines have one shared brain across crashes, restarts, and weeks of execution.
 
@@ -168,7 +168,7 @@ git clone https://github.com/studiomeyer-io/temporal-memory-workflows
 
 ---
 
-### 🦀 [MCP Armor](https://github.com/studiomeyer-io/mcp-armor) — Rust Security Sidecar
+### 🦀 [MCP Armor](https://github.com/studiomeyer-io/mcp-armor): Rust Security Sidecar
 
 Drop-in Rust sidecar for MCP servers. Scans tool calls for prompt injection, validates Ed25519 manifest signatures, blocks marketplace-poisoning vectors. Defense against the OX Security MCP advisory (10+ CVEs).
 
@@ -180,15 +180,15 @@ cargo install mcp-armor
 
 ---
 
-### 💾 [Local Memory MCP](https://github.com/studiomeyer-io/local-memory-mcp) — Persistent Memory, No Cloud
+### 💾 [Local Memory MCP](https://github.com/studiomeyer-io/local-memory-mcp): Persistent Memory, No Cloud
 
-Persistent local memory for Claude, Cursor, and Codex. 13 MCP tools, SQLite + FTS5 + Knowledge Graph. No cloud, no API keys, no signup.
+Persistent local memory for Claude, Cursor, and Codex. 25 MCP tools, SQLite + FTS5 + Knowledge Graph. No cloud, no API keys, no signup.
 
 ```bash
 npx @studiomeyer/local-memory-mcp
 ```
 
-`13 tools` · `SQLite + FTS5` · `Knowledge Graph` · `MIT`
+`25 tools` · `SQLite + FTS5` · `Knowledge Graph` · `MIT`
 
 ---
 
@@ -198,6 +198,6 @@ npx @studiomeyer/local-memory-mcp
 
 Built by [Matthias Meyer](https://github.com/madetocreate) in Mallorca, Spain.
 
-*Running an AI agency with 35+ agents, 60 MCP servers, and 700+ tools.*
+*Developed and run by a studio that works with its own AI agents, MCP servers and Knowledge Graph every day.*
 
 </div>
