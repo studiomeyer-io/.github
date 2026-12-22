@@ -54,13 +54,15 @@ This org is the open-source half of StudioMeyer, the studio for AI systems and w
 
 ### 🧠 [StudioMeyer Memory](https://github.com/studiomeyer-io/studiomeyer-memory): Persistent AI Memory
 
-56 MCP tools (incl. interactive 3D knowledge graph visualization). Knowledge Graph, semantic search, session tracking, multi-agent support, contradiction detection. Import from ChatGPT, Claude, Gemini, Copilot, Perplexity.
+Save a decision in one AI client and find it in another. Connect Claude, Cursor, Grok Bot, ChatGPT or another compatible MCP client to the same knowledge graph. Available tools depend on your profile and permissions.
 
 ```
 https://memory.studiomeyer.io/mcp
 ```
 
-`56 tools` · `Bi-temporal KG` · `EU Frankfurt` · `OAuth 2.1 + Magic Link` · `Free tier`
+`Knowledge graph` · `Nuremberg, Germany` · `OAuth`
+
+[Monthly prices for new subscriptions](https://studiomeyer.io/en/services/memory#pricing) · Free €0, Pro €19, Team €59, Custom on request.
 
 ---
 
