@@ -78,33 +78,9 @@ https://crm.studiomeyer.io/mcp
 
 ---
 
-### 🔍 [StudioMeyer GEO](https://github.com/studiomeyer-io/studiomeyer-geo): AI Visibility Monitoring
-
-30 MCP tools. Check how 8 LLM platforms (ChatGPT, Gemini, Perplexity, Claude, Grok, DeepSeek, Meta AI, Copilot) see your brand. Most tools work without API keys.
-
-```
-https://geo.studiomeyer.io/mcp
-```
-
-`30 tools` · `8 LLM platforms` · `Free tier` · `KDD 2024 paper-based`
-
----
-
-### 👥 [StudioMeyer Crew](https://github.com/studiomeyer-io/studiomeyer-crew): Agent Personas
-
-16 MCP tools. 13 expert personas (8 free: CEO, CFO, CMO, CTO, PM, Analyst, Support, Creative Director, plus 5 Pro specialists) with domain frameworks, decision models, and memory integration. Zero extra API cost.
-
-```
-https://crew.studiomeyer.io/mcp
-```
-
-`16 tools` · `13 personas` · `3 workflows` · `Free`
-
----
-
 ### 🏪 [StudioMeyer Marketplace](https://github.com/studiomeyer-io/studiomeyer-marketplace): Claude Code Plugin Suite
 
-All 4 MCP products as Claude Code plugins. One command, 119 tools, slash commands, skills, subagents.
+Memory, CRM, RAG and the Academy as Claude Code plugins. One command adds the marketplace, with slash commands, skills and subagents.
 
 ```bash
 /plugin marketplace add studiomeyer-io/studiomeyer-marketplace
