@@ -1,0 +1,11 @@
+name: Pull requests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    uses: ./.github/workflows/pr-quality-gate.yml

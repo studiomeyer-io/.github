@@ -1,0 +1,56 @@
+name: Bug Report
+description: Something isn't working
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Remove tokens, account details and private data before you submit.
+        For vulnerabilities, follow the [security policy](https://github.com/studiomeyer-io/.github/blob/main/SECURITY.md) instead.
+  - type: input
+    id: product
+    attributes:
+      label: Product / Server
+      placeholder: e.g. Memory, CRM, RAG, MeetMyAgent, local-memory-mcp, ai-shield
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: If known. A package version, release tag or commit.
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options:
+        - macOS
+        - Linux
+        - Windows
+        - Other or not relevant
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error logs
+      description: If any. Shown as a code block, no backticks needed.
+      render: text

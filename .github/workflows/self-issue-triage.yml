@@ -1,0 +1,15 @@
+name: Issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  triage:
+    uses: ./.github/workflows/issue-triage.yml
+    secrets:
+      STUDIOMEYER_BOT_PRIVATE_KEY: ${{ secrets.STUDIOMEYER_BOT_PRIVATE_KEY }}

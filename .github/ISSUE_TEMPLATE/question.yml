@@ -1,0 +1,23 @@
+name: Question
+description: Ask how something works
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. For questions about your account or an invoice, write to hello@studiomeyer.io.
+  - type: textarea
+    id: question
+    attributes:
+      label: What would you like to know?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried or read so far?
+  - type: input
+    id: environment
+    attributes:
+      label: Product, version and client
+      placeholder: e.g. local-memory-mcp 2.4.5 with Claude Code on Linux

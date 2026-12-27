@@ -1,0 +1,312 @@
+name: PR quality gate
+
+# Reusable workflow for callers that run on `pull_request`.
+#
+# Do not call it from `pull_request_target`. It needs no secrets and no write
+# access, so it is safe for pull requests from forks. Nothing from the pull
+# request is executed: files are read as git objects and only parsed.
+#
+# Fails on:   broken JSON or YAML in changed files, an invalid server.json or
+#             glama.json in the repository root, credentials and internal URLs
+#             in added lines (every commit of the pull request is scanned).
+# Warns on:   trailing whitespace in changed JSON and YAML files.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  quality-gate:
+    name: Config files and leak check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Require the pull_request event
+        if: github.event_name != 'pull_request'
+        run: |
+          echo "::error::This workflow only supports the pull_request event."
+          exit 1
+
+      - name: Check out the pull request
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Run checks
+        shell: python3 -I {0}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          import ipaddress
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+
+          MAX_BYTES = 5 * 1024 * 1024
+          ALLOW_URL = "quality-gate: allow-internal-url"
+
+          # tsconfig, VS Code and dev container files allow comments by design.
+          JSONC = re.compile(
+              r"(^|/)([tj]sconfig[^/]*|devcontainer|api-extractor)\.json$"
+              r"|(^|/)\.(vscode|devcontainer)/"
+          )
+
+          SECRETS = [
+              ("GitHub token", re.compile(r"(?<![A-Za-z0-9])gh[pousr]_[A-Za-z0-9_.-]{36,}")),
+              ("GitHub fine-grained token", re.compile(r"(?<![A-Za-z0-9])github_pat_[A-Za-z0-9_]{50,}")),
+              ("AWS access key ID", re.compile(r"(?<![A-Za-z0-9])(?:AKIA|ASIA)[0-9A-Z]{16}(?![A-Za-z0-9])")),
+              ("API key (sk-)", re.compile(r"(?<![A-Za-z0-9_-])sk-[A-Za-z0-9_-]{20,}")),
+              ("Stripe live key", re.compile(r"(?<![A-Za-z0-9])[rs]k_live_[A-Za-z0-9]{20,}")),
+              ("Slack token", re.compile(r"(?<![A-Za-z0-9])xox[abeprs]-[A-Za-z0-9-]{20,}")),
+              ("Google API key", re.compile(r"(?<![A-Za-z0-9])AIza[A-Za-z0-9_-]{35}")),
+              ("npm token", re.compile(r"(?<![A-Za-z0-9])npm_[A-Za-z0-9]{36}")),
+              ("GitLab token", re.compile(r"(?<![A-Za-z0-9])glpat-[A-Za-z0-9_-]{20,}")),
+          ]
+          KEY_HEADER = re.compile(r"-----BEGIN (?:[A-Z0-9]+ ){0,3}PRIVATE KEY(?: BLOCK)?-----")
+          KEY_BODY = re.compile(r"[A-Za-z0-9+/=]{40,}")
+          PLACEHOLDER = re.compile(
+              r"x{4,}|example|placeholder|redacted|dummy|changeme|your[_-]|123456789|abcdefgh", re.I
+          )
+
+          URL_HOST = re.compile(r"://(?:[^\s/@\"'<>]{1,256}@)?(\[[0-9A-Fa-f:.]{2,45}\]|[A-Za-z0-9._-]{1,253})")
+          PRIVATE_NETS = [
+              ipaddress.ip_network(net)
+              for net in ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "fc00::/7")
+          ]
+          INTERNAL_SUFFIXES = (
+              ".internal", ".local", ".localdomain", ".lan", ".corp", ".intranet", ".home.arpa",
+          )
+          PUBLIC_NAMES = {"host.docker.internal", "gateway.docker.internal", "metadata.google.internal"}
+
+          errors, warnings = [], []
+
+
+          def git(*args):
+              return subprocess.run(["git", *args], check=True, stdout=subprocess.PIPE).stdout
+
+
+          def is_placeholder(value):
+              return bool(PLACEHOLDER.search(value)) or len(set(value)) < 8
+
+
+          def looks_random(value):
+              """True for key material, False for kebab-case names such as CSS classes."""
+              return any(
+                  re.search(r"[0-9]", run) and re.search(r"[A-Za-z]", run)
+                  for run in re.findall(r"[A-Za-z0-9]{16,}", value)
+              )
+
+
+          def is_internal(host):
+              host = host.strip("[]").rstrip(".").lower()
+              try:
+                  address = ipaddress.ip_address(host)
+              except ValueError:
+                  return host not in PUBLIC_NAMES and host.endswith(INTERNAL_SUFFIXES)
+              return any(address in net for net in PRIVATE_NETS)
+
+
+          def added_lines(diff):
+              """Yield (commit, path, line number, text) for each added line of a -U0 diff."""
+              commit = path = None
+              old = new = number = 0
+              for raw in diff.split(b"\n"):
+                  line = raw.decode("utf-8", "replace")
+                  if old > 0 and line.startswith("-"):
+                      old -= 1
+                  elif new > 0 and line.startswith("+"):
+                      yield commit, path, number, line[1:]
+                      number += 1
+                      new -= 1
+                  elif line.startswith("commit:"):
+                      commit = line[7:]
+                  elif line.startswith("+++ "):
+                      path = line[4:].strip('"').removeprefix("b/").rstrip("\t")
+                  else:
+                      hunk = re.match(r"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", line)
+                      if hunk:
+                          old = int(hunk[1] or 1)
+                          number = int(hunk[2])
+                          new = int(hunk[3] or 1)
+
+
+          def leaks(lines):
+              """Return (rule, path, line number, commit, text). The matched value is never printed."""
+              found = []
+              for index, (commit, path, number, text) in enumerate(lines):
+                  for rule, pattern in SECRETS:
+                      for match in pattern.finditer(text):
+                          value = match[0]
+                          if is_placeholder(value) or (rule == "API key (sk-)" and not looks_random(value)):
+                              continue
+                          found.append((rule, path, number, commit, text))
+                          break
+                  header = KEY_HEADER.search(text)
+                  if header:
+                      block = [text[header.end():]] + [
+                          entry[3] for entry in lines[index + 1:index + 9] if entry[:2] == (commit, path)
+                      ]
+                      body = next((m for m in map(KEY_BODY.search, block) if m), None)
+                      if body and not is_placeholder(body[0]):
+                          found.append(("Private key", path, number, commit, text))
+                  if ALLOW_URL not in text and any(is_internal(host) for host in URL_HOST.findall(text)):
+                      found.append(("Internal URL", path, number, commit, text))
+              return found
+
+
+          def parse_json(text):
+              def reject(name):
+                  raise ValueError(f"{name} is not valid JSON")
+              return json.loads(text, parse_constant=reject)
+
+
+          def check_server_json(data):
+              # Limits taken from the MCP registry schema, identical in 2025-07-09, 2025-10-17 and 2025-12-11:
+              # https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json
+              limits = {"name": (3, 200), "description": (1, 100), "version": (0, 255)}
+              for key, (low, high) in limits.items():
+                  value = data.get(key)
+                  if not isinstance(value, str):
+                      yield f"'{key}' is required and must be a string"
+                  elif not low <= len(value) <= high:
+                      yield f"'{key}' must have {low} to {high} characters, found {len(value)}"
+              name = data.get("name")
+              if isinstance(name, str) and not re.fullmatch(r"[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+", name):
+                  yield "'name' must look like io.github.user/server"
+
+
+          def check_glama_json(data):
+              # https://glama.ai/mcp/schemas/server.json
+              value = data.get("maintainers")
+              if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+                  yield "'maintainers' is required and must be a list of GitHub usernames"
+              elif len(set(value)) != len(value):
+                  yield "'maintainers' must not contain duplicates"
+
+
+          def check_syntax(path, blob):
+              """Parse one file. Returns the data for JSON files, otherwise None."""
+              if len(blob) > MAX_BYTES:
+                  warnings.append((path, 1, "File is larger than 5 MB, syntax not checked"))
+                  return None
+              if path.endswith(".json"):
+                  try:
+                      return parse_json(blob.decode("utf-8-sig"))
+                  except json.JSONDecodeError as error:
+                      errors.append((path, error.lineno, f"Invalid JSON: {error.msg}"))
+                  except UnicodeDecodeError:
+                      errors.append((path, 1, "Invalid JSON: file is not UTF-8"))
+                  except (ValueError, RecursionError) as error:
+                      errors.append((path, 1, f"Invalid JSON: {str(error)[:120]}"))
+                  return None
+              result = subprocess.run(
+                  ["yq", "eval", "--input-format=yaml", "true", "-"],
+                  input=blob, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, timeout=60,
+              )
+              if result.returncode != 0:
+                  message = result.stderr.decode("utf-8", "replace").strip().split("\n")[0]
+                  message = message.removeprefix("Error: bad file '-': ")[:200]
+                  line = re.search(r"\bL(\d+)\.C\d+|\bline (\d+)", message)
+                  errors.append((path, int(line[1] or line[2]) if line else 1, f"Invalid YAML: {message}"))
+              return None
+
+
+          def annotate(level, path, line, message):
+              def escape(value):
+                  return value.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              name = escape(path).replace(":", "%3A").replace(",", "%2C")
+              print(f"::{level} file={name},line={line}::{escape(message)}")
+
+
+          base, head = os.environ["BASE_SHA"], os.environ["HEAD_SHA"]
+          if not all(re.fullmatch(r"[0-9a-f]{40,64}", sha) for sha in (base, head)):
+              sys.exit("Base or head commit is missing in the event.")
+
+          # Regular files only. Symlinks and submodules are never followed.
+          blobs = {}
+          for entry in git("ls-tree", "-r", "-z", head).split(b"\0"):
+              if entry:
+                  meta, name = entry.split(b"\t", 1)
+                  mode, _, sha = meta.decode().split()
+                  if mode in ("100644", "100755"):
+                      blobs[name.decode("utf-8", "replace")] = sha
+
+          names = git("diff", "--name-only", "-z", "--diff-filter=d", f"{base}...{head}")
+          changed = [name for name in names.decode("utf-8", "replace").split("\0") if name in blobs]
+          configs = [
+              path for path in changed
+              if path.endswith((".json", ".yml", ".yaml")) and not JSONC.search(path)
+          ]
+
+          manifests = {"server.json": check_server_json, "glama.json": check_glama_json}
+          for path in configs + [path for path in manifests if path in blobs and path not in configs]:
+              before = len(errors)
+              data = check_syntax(path, git("cat-file", "blob", blobs[path]))
+              if path not in manifests or len(errors) > before:
+                  continue
+              if not isinstance(data, dict):
+                  errors.append((path, 1, "Top level must be a JSON object"))
+              elif path == "server.json" and "modelcontextprotocol" not in str(data.get("$schema", "")):
+                  warnings.append((path, 1, "No MCP registry $schema, only the JSON syntax was checked"))
+              else:
+                  errors.extend((path, 1, problem) for problem in manifests[path](data))
+
+          # --text: a .gitattributes file in the pull request must not hide content from the scan.
+          options = ("-U0", "--text", "--no-color", "--no-ext-diff", "--no-textconv",
+                     "--src-prefix=a/", "--dst-prefix=b/")
+          final = list(added_lines(git("-c", "core.quotePath=false", "diff", *options, f"{base}...{head}")))
+          history = list(added_lines(git(
+              "-c", "core.quotePath=false", "log", "-p", "--no-merges", "--format=commit:%H",
+              *options, f"{base}..{head}",
+          )))
+
+          seen = set()
+          for rule, path, number, commit, text in leaks(final) + leaks(history):
+              if (rule, path, text) in seen:
+                  continue
+              seen.add((rule, path, text))
+              if commit:
+                  message = f"{rule} in commit {commit[:12]}. A later commit removed it, the history still has it"
+              else:
+                  message = f"{rule} in an added line"
+              if rule == "Internal URL":
+                  message += f". If this is intended, add '{ALLOW_URL}' to the line"
+              else:
+                  message += ". Revoke the credential, then remove it from the branch history"
+              errors.append((path, number, message))
+
+          spaces = {}
+          for _, path, number, text in final:
+              if path in configs and re.search(r"[ \t]$", text.removesuffix("\r")):
+                  spaces.setdefault(path, []).append(number)
+          for path, numbers in spaces.items():
+              warnings.append((path, numbers[0], f"Trailing whitespace in {len(numbers)} added line(s)"))
+
+          for level, entries in (("error", errors), ("warning", warnings)):
+              for path, line, message in entries:
+                  annotate(level, path, line, message)
+
+          report = [
+              "## PR quality gate",
+              "",
+              f"{'Failed' if errors else 'Passed'}: {len(errors)} error(s), {len(warnings)} warning(s). "
+              f"{len(changed)} changed file(s), {len(configs)} JSON or YAML file(s) parsed.",
+          ]
+          if errors or warnings:
+              report += ["", "| Level | File | Line | Finding |", "|---|---|---|---|"]
+              for level, entries in (("Error", errors), ("Warning", warnings)):
+                  for path, line, message in entries[:100]:
+                      cells = [re.sub(r"[`|<>\r\n]", " ", cell) for cell in (path, message)]
+                      report.append(f"| {level} | `{cells[0]}` | {line} | {cells[1]} |")
+          summary = "\n".join(report) + "\n"
+          print(report[2])
+          if os.environ.get("GITHUB_STEP_SUMMARY"):
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:
+                  handle.write(summary)
+          sys.exit(1 if errors else 0)
