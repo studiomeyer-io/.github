@@ -22,9 +22,9 @@ We develop MCP servers, agent frameworks, and security tooling for AI applicatio
 [![PyPI downloads / month](https://img.shields.io/pypi/dm/studiomeyer-aishield?style=flat-square&color=3776AB&logo=pypi&logoColor=white&label=ai-shield-py%20%2Fmo)](https://pypi.org/project/studiomeyer-aishield/)
 [![crates.io](https://img.shields.io/crates/d/mcp-armor?style=flat-square&color=000000&logo=rust&label=mcp-armor%20installs)](https://crates.io/crates/mcp-armor)
 
-**13,500+ npm installs / month across 33 packages · 4,100+ git clones / 14 days · 44 public repos · 24 forks**
+**16,000+ npm installs / month across 36 packages · 7,300+ git clones / 14 days · 50 public repos · 22 forks**
 
-Measured, not maintained: refreshed weekly by [`org-stats-refresh`](https://github.com/studiomeyer-io/.github). Last run 2026-12-20. Live mirror: [matthiasmeyer.tech](https://matthiasmeyer.tech).
+Measured, not maintained: refreshed weekly by [`org-stats-refresh`](https://github.com/studiomeyer-io/.github). Last run 2026-12-27. Live mirror: [matthiasmeyer.tech](https://matthiasmeyer.tech).
 
 </div>
 <!-- /org-stats-badges -->
