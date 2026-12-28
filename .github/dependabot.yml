@@ -1,0 +1,16 @@
+version: 2
+# The reusable workflows here run in every public repository of the
+# organisation, so their actions are pinned to commits and raised by pull request.
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    groups:
+      actions:
+        patterns:
+          - "*"
