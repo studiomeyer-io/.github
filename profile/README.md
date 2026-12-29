@@ -82,7 +82,7 @@ StudioMeyer Memory:
 | BEAM 100K | 83.9 % | Authors' scoring with partial credit, Memory 3.82.0. 400 questions from 20 conversations. Claude Opus 5.6 wrote the knowledge graphs, GPT-6.2 Sol answered, Gemini 3 Flash judged. | [BEAM 100K dataset](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-100k) |
 | LongMemEval-S | 92.4 % (462 of 500) | 21 Dec 2026, experimental adapter, judged by GPT-4o. | [LongMemEval-S results](https://github.com/studiomeyer-io/studiomeyer-memory#longmemeval-s-results) |
 
-Other published BEAM 1M results: [MeMoon](https://harnessrouter.ai/memory/beam-1m) 82.2 % and [Mastra](https://mastra.ai/research/observational-memory-beam) 80.6 %. These systems were measured with different models and judges, so the results are not directly comparable.
+Published BEAM 1M results: past.dev 90.7 %, Basira 90.6 %, OpenCrawl 89.5 %, Tideline 88.3 %, SillyMemory 86.6 %, Lobu 85.2 %, **StudioMeyer Memory 84.8 %**, MeMoon 82.2 % and Mastra 80.6 % ([comparison on Hugging Face](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-1m#published-results-of-other-memory-systems-on-beam-1m)). The systems were measured with different models, judges and prompts, so the results are not directly comparable.
 
 ## Open Source Tools
 
