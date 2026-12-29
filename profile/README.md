@@ -2,16 +2,15 @@
 
 # StudioMeyer
 
-**Open-source MCP servers, agent frameworks and security tooling for AI applications. TypeScript and Rust.**
+**More than memory. A brain for your AI.**
 
-We develop MCP servers, agent frameworks, and security tooling for AI applications.
+Connects the dots. Learns from mistakes. Catches contradictions.
 
-[Website](https://studiomeyer.io) · [Twitter](https://x.com/matthias_meyer_)
-
----
+[Website](https://studiomeyer.io) · [Memory](https://github.com/studiomeyer-io/studiomeyer-memory) · [RAG](https://github.com/studiomeyer-io/studiomeyer-rag) · [CRM](https://github.com/studiomeyer-io/studiomeyer-crm) · [MeetMyAgent](https://github.com/studiomeyer-io/meetmyagent-mcp) · [Hugging Face](https://huggingface.co/studiomeyer-io) · [X](https://x.com/matthias_meyer_)
 
 </div>
 
+StudioMeyer Memory is a knowledge graph that ChatGPT, Claude, Grok Bot, Cursor and other assistants share. Your knowledge stays when you switch assistants. StudioMeyer RAG for document search and StudioMeyer CRM for customer management are separate products, each on its own server. This organization also publishes our open-source MCP servers, agent frameworks and security tooling.
 
 <!-- org-stats-badges -->
 <div align="center">
@@ -29,64 +28,58 @@ Measured, not maintained: refreshed weekly by [`org-stats-refresh`](https://gith
 </div>
 <!-- /org-stats-badges -->
 
-## A note from us
+## Products
 
-We have been building tools and systems for ourselves for the past two years. The fact that this org is small and our repos have few stars is not because we are new. It is because we only just decided to share what we have built. It is not a fresh experiment, it is a long story with a recent commit.
+### [StudioMeyer Memory](https://github.com/studiomeyer-io/studiomeyer-memory)
 
-We love building things and sharing them. We do not love social media tactics, growth hacks, or chasing stars and followers. So this org is small. The code is real, it gets used, issues get answered. Judge for yourself.
-
-If something here helps you, sharing, testing, and feedback help us. If it could be better, an issue is more useful. If you build something with it, tell us at hello@studiomeyer.io. That genuinely makes our day.
-
-From a small studio on Mallorca.
-
-## Ecosystem
-
-This org is the open-source half of StudioMeyer, the studio for AI systems and websites on Mallorca. Six connected sites, same founder, same stack:
-
-- **[studiomeyer.io](https://studiomeyer.io)**, the studio. AI systems and websites for companies: AI agents with a Knowledge Graph and document RAG, MCP connectors, agentic websites.
-- **[studiomeyer.academy](https://studiomeyer.academy)**, a free "Memory-First AI Operator" school. Six levels from beginner to building your own MCP server, DE/EN/ES, Discord. Ships as the `mcp-academy` npm package.
-- **[aifinca.es](https://aifinca.es)**, hands-on AI-operator workshops on a finca on Mallorca. Four formats, solo to full team. You leave with a running system, not a PDF of notes.
-- **[matthiasmeyer.tech](https://matthiasmeyer.tech)**, the hub for everything in this org: each repo with architecture notes, trade-offs, and when to use it.
-- **[meetmyagent.io](https://meetmyagent.io)**, a free, AI-native visibility platform and marketplace. List a service, product or property for free; an agent fills in the details, and it becomes visible to people and to AI.
-- **[aklow-labs.com](https://aklow-labs.com)**, our research lab. Polis: nine AI citizens (Claude Opus, Sonnet, Haiku) live sixty years in a simulated Mallorca town, open and live.
-
-## MCP Server Products
-
-### 🧠 [StudioMeyer Memory](https://github.com/studiomeyer-io/studiomeyer-memory): Persistent AI Memory
-
-Save a decision in one AI client and find it in another. Connect Claude, Cursor, Grok Bot, ChatGPT or another compatible MCP client to the same knowledge graph. Available tools depend on your profile and permissions.
+A brain for your AI. Memory keeps your projects, people, decisions and lessons connected, so you don't have to explain them again in every chat. It points out when two statements contradict each other. When a decision changes, the history stays available.
 
 ```
-https://memory.studiomeyer.io/mcp
+https://memory.studiomeyer.io/mcp-base
 ```
 
-`Knowledge graph` · `Nuremberg, Germany` · `OAuth`
+StudioMeyer Memory plans: Free, Pro and Max. Team and Custom are available on request. Details: [plans and pricing](https://studiomeyer.io/en/services/memory#pricing).
 
-[Monthly prices for new subscriptions](https://studiomeyer.io/en/services/memory#pricing) · Free €0, Pro €19, Team €59, Custom on request.
+### [StudioMeyer RAG](https://github.com/studiomeyer-io/studiomeyer-rag)
 
----
+A separate product for document search. Ask across text, PDFs and images, and check every quotation against the original revision and PDF page.
 
-### 📇 [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm): Headless AI CRM
+```
+https://rag.studiomeyer.io/mcp
+```
 
-37 MCP tools. Companies, contacts, deals, pipeline, leads, follow-ups, health scores, Stripe sync, CSV import/export. No dashboard needed.
+### [StudioMeyer CRM](https://github.com/studiomeyer-io/studiomeyer-crm)
+
+A separate product for managing companies, contacts, deals and follow-ups from your AI assistant. 37 tools over MCP.
 
 ```
 https://crm.studiomeyer.io/mcp
 ```
 
-`37 tools` · `3-phase search` · `Free tier` · `Zero-Knowledge Credentials`
+### [MeetMyAgent](https://github.com/studiomeyer-io/meetmyagent-mcp)
 
----
+A separate product. MeetMyAgent gives your offer a public page and an AI agent that answers visitors from the material you provide. You manage your agent, offers and enquiries from your AI assistant.
 
-### 🏪 [StudioMeyer Marketplace](https://github.com/studiomeyer-io/studiomeyer-marketplace): Claude Code Plugin Suite
+```
+https://meetmyagent.io/mcp
+```
 
-Memory, CRM, RAG and the Academy as Claude Code plugins. One command adds the marketplace, with slash commands, skills and subagents.
+### [StudioMeyer Marketplace](https://github.com/studiomeyer-io/studiomeyer-marketplace)
+
+Memory, CRM, RAG and the Academy as Claude Code plugins.
 
 ```bash
 /plugin marketplace add studiomeyer-io/studiomeyer-marketplace
 ```
 
----
+## Benchmarks
+
+StudioMeyer Memory:
+
+| Benchmark | Result | Setup | Data |
+| --- | --- | --- | --- |
+| BEAM 100K | 83.9 % | Authors' scoring with partial credit, Memory 3.82.0. 400 questions from 20 conversations. Claude Opus 5.6 wrote the knowledge graphs, GPT-6.2 Sol answered, Gemini 3 Flash judged. | [BEAM 100K dataset](https://huggingface.co/datasets/studiomeyer-io/studiomeyer-memory-beam-100k) |
+| LongMemEval-S | 92.4 % (462 of 500) | 21 Dec 2026, experimental adapter, judged by GPT-4o. | [LongMemEval-S results](https://github.com/studiomeyer-io/studiomeyer-memory#longmemeval-s-results) |
 
 ## Open Source Tools
 
@@ -168,14 +161,33 @@ npx @studiomeyer/local-memory-mcp
 
 `25 tools` · `SQLite + FTS5` · `Knowledge Graph` · `MIT`
 
+## Ecosystem
+
+This organization publishes the open-source projects of StudioMeyer. Six sites belong to the StudioMeyer ecosystem:
+
+- **[studiomeyer.io](https://studiomeyer.io)**, A brain for your AI: StudioMeyer Memory, with separate products for document search (StudioMeyer RAG) and customer management (StudioMeyer CRM).
+- **[studiomeyer.academy](https://studiomeyer.academy)**, a free "Memory-First AI Operator" school. Six levels from beginner to building your own MCP server, DE/EN/ES, Discord. Ships as the `mcp-academy` npm package.
+- **[aifinca.es](https://aifinca.es)**, hands-on AI-operator workshops on a finca on Mallorca. Four formats, solo to full team. You leave with a running system, not a PDF of notes.
+- **[matthiasmeyer.tech](https://matthiasmeyer.tech)**, the hub for everything in this org: each repo with architecture notes, trade-offs, and when to use it.
+- **[meetmyagent.io](https://meetmyagent.io)**, a free, AI-native visibility platform and marketplace. List a service, product or property for free; an agent fills in the details, and it becomes visible to people and to AI.
+- **[aklow-labs.com](https://aklow-labs.com)**, our research lab. Polis: nine AI citizens (Claude Opus, Sonnet, Haiku) live sixty years in a simulated Mallorca town, open and live.
+
+## A note from us
+
+We have been building tools and systems for ourselves for the past two years. The fact that this org is small and our repos have few stars is not because we are new. It is because we only just decided to share what we have built. It is not a fresh experiment, it is a long story with a recent commit.
+
+We love building things and sharing them. We do not love social media tactics, growth hacks, or chasing stars and followers. So this org is small. The code is real, it gets used, issues get answered. Judge for yourself.
+
+If something here helps you, sharing, testing, and feedback help us. If it could be better, an issue is more useful. If you build something with it, tell us at hello@studiomeyer.io. That genuinely makes our day.
+
+From a small studio on Mallorca.
+
 ---
 
 <div align="center">
 
 **All projects are MIT licensed.**
 
-Built by [Matthias Meyer](https://github.com/madetocreate) in Mallorca, Spain.
-
-*Developed and run by a studio that works with its own AI agents, MCP servers and Knowledge Graph every day.*
+StudioMeyer · A brain for your AI · [studiomeyer.io](https://studiomeyer.io)
 
 </div>
